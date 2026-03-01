@@ -2,6 +2,24 @@
 
 Don't add extra disks during the installation, it initialises them in a useless state
 
+## Intel e1000 network dropouts and crashes
+
+Either:
+```
+vi /etc/network/interfaces
+
+iface nic0 inet manual
+    pre-up ethtool -K vmbr0 tx off rx off tso off gso off gro off
+
+iface vmbr0 inet static
+    ...
+    bridge-ports nic0
+    ...
+```
+
+OR
+
+`bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/nic-offloading-fix.sh)"`
 
 # Add storage
 ! Don't add extra disks during the installation, it initialises them in a useless state !
