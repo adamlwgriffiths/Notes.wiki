@@ -20,8 +20,9 @@ Use `lvremove /dev/<LVM name>` if you've done this.
 4. Create VM (the new Proxmox Win11 profiles have pretty good defaults)
 
 Follow [this guide](https://grimt3ch.com/posts/proxmox---virtualize-windows-11-how-to/)
-   Add additional drive for VirtIO drivers
-   SCSI Controller: VirtIO SCSI
-   BIOS: OVMF
-   Bus/Device: VirtIO Block
-   Memory (MiB): GB * 1024
+Additional points
+* CPU Type: host
+* Add additional drive for VirtIO drivers
+* SCSI Controller: VirtIO SCSI
+* Bus/Device: VirtIO Block
+* Memory (MiB): GB * 1024
