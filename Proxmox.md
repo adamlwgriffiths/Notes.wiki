@@ -22,7 +22,7 @@ Additional performance improvements [guide](https://pve.proxmox.com/wiki/Windows
 3. Datacenter > Host > local > ISO Images > Upload both ISOs
 4. Create VM (the new Proxmox Win11 profiles have pretty good defaults)
 
-Additional points
+### Additional points
 * CPU Type: host
 * Add additional drive for VirtIO drivers
 * SCSI Controller: VirtIO SCSI Single
@@ -30,3 +30,18 @@ Additional points
 * Discard: Enabled
 * Bus/Device: VirtIO Block
 * Memory (MiB): GB * 1024
+
+### Post-install - Install Guest tools
+1. VirtIO CD > virtio-win-guest-tools-guest.exe
+2. Install all
+3. Reboot
+
+## Mouse sync issues
+Using SPICE can create a mouse sync issue
+While the VM is running:
+* Options > Use tablet for pointer > No > Yes
+
+## Clipboard sync
+1. Ensure guest tools are installed into Windows 11 VM
+2. Set Display to SPICE, clipboard to VNC
+3. Can awkwardly copy/paste via the noVNC UI overlay (pasting into it doesn't trigger a sync, typing does)
